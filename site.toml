@@ -1,0 +1,26 @@
+# Site settings. Anything you leave out keeps its default.
+
+name = "imasou"                      # page titles and feeds
+description = "writing by imasou."
+address = "blog.jsoun.net"           # the large text in the top bar
+status = "static"
+url = "https://blog.jsoun.net/"      # public address: the feeds build their links from it
+inline_css = true
+preload_fonts = [
+  "im-fell-english-latin-400-normal.woff2",
+  "jetbrains-mono-latin-400-normal.woff2",
+  "jetbrains-mono-latin-700-normal.woff2",
+]
+
+[[other_sites]]
+label = "main"
+url = "https://ima.jsoun.net/"
+
+[[other_sites]]
+label = "palace"
+url = "https://museum.jsoun.net/"
+
+# Pages besides posts: each needs content/<file>.md. The first entry is the post list.
+[[pages]]
+file = "index"
+label = "posts"
