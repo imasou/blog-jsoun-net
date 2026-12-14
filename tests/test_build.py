@@ -1,4 +1,5 @@
 """Tests for build.py. Run with:  python3 -m unittest discover -s tests -v"""
+
 import contextlib
 import io
 import pathlib
@@ -8,7 +9,8 @@ import unittest
 import xml.dom.minidom
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-import build  # noqa: E402
+# noqa: E402
+import build
 
 
 class BlogTest(unittest.TestCase):
@@ -19,9 +21,14 @@ class BlogTest(unittest.TestCase):
         (self.root / "content" / "posts").mkdir(parents=True)
         (self.root / "static").mkdir()
         (self.root / "static" / "style.css").write_text("body{}")
-        (self.root / "site.toml").write_text('name = "T & co"\nurl = "https://b.test/"\n')
+        (self.root / "site.toml").write_text(
+            'name = "T & co"\nurl = "https://b.test/"\n'
+        )
         self.post("2026-01-02-old", "# old <one>\n\nfirst")
-        self.post("2026-03-04-new", "# new & shiny\n\n> short\n\n![pic](pic.png) [part](#part)\n\n## part\n\nx")
+        self.post(
+            "2026-03-04-new",
+            "# new & shiny\n\n> short\n\n![pic](pic.png) [part](#part)\n\n## part\n\nx",
+        )
         self.post("_2026-05-05-draft", "# secret")
 
     def post(self, stem, text):

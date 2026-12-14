@@ -5,6 +5,7 @@ public/
 # python
 __pycache__/
 *.pyc
+.ruff_cache/
 .venv/
 
 # OS / editors

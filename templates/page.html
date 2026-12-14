@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+{description}
+<meta name="color-scheme" content="dark">
+<script>{theme_snippet}</script>
+{styles}
+{preload}
+{prefetch}
+{feed_head}
+<script src="site.js" defer></script>
+</head>
+<body>
+
+<header class="bar">
+  <a class="name" href="{home}">{address}</a>
+  <span class="meta">{status} · {updated}</span>
+  <div class="tools">
+    {feed_button}
+    <button class="theme" type="button" aria-pressed="true" title="Toggle dark mode">dark</button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="side sections" aria-label="on this page">
+    <div class="track">
+{sections}
+    </div>
+  </nav>
+
+  <main>
+    <article id="content" class="post-content">
+{body}
+    </article>
+  </main>
+{pages}
+</div>
+
+</body>
+</html>

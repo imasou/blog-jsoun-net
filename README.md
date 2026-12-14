@@ -18,17 +18,44 @@ pip install -r requirements.txt
 python3 build.py --serve       # builds into public/ and serves http://localhost:8000
 ```
 
-## Project layout
+## How it is organised
 
 ```
-site.toml          settings (name, address, links, ...)
-content/index.md   heading and intro above the post list
-content/posts/     one file per post
-static/            copied as-is: style.css, site.js, fonts/, _headers
-build.py           the builder
-tests/             unit tests for the builder
-public/            generated output (git-ignored)
+content/index.md  heading and intro above the post list
+content/posts/    one file per post
+static/           copied as-is: style.css, site.js, fonts/, _headers
+templates/        page.html, the page skeleton
+sitebuilder/      the builder, a Python package:
+  settings.py     reads site.toml
+  posts.py        reads posts
+  markup.py       small HTML helpers
+  feeds.py        Atom and RSS
+  site.py         builds every page
+  server.py       local preview server
+  template.py     loads the page skeleton
+build.py          command line entry point
+site.toml         settings
+tests/            builder tests
+public/           generated output (git-ignored)
 ```
+
+## Maintaining
+
+- A new post is one file in `content/posts/`.
+- A change to how pages are built goes in the matching file in `sitebuilder/`, with a test in `tests/`.
+- `static/style.css` and `static/site.js` are copies of the main site's: copy a change to both.
+
+Before committing, install the tools once with `pip install -r requirements-dev.txt` (Node is needed for `npx`), then run:
+
+```sh
+black .
+ruff check .
+npx --yes eslint@9.17.0 .
+python3 -m unittest discover -s tests
+npx --yes prettier@3.3.3 --write "static/**/*.{js,css,html}"
+```
+
+Python follows PEP 8 as formatted by `black`; JavaScript and CSS are formatted by Prettier. Keep functions under 60 lines and leave no linter warnings. CI runs the same checks on every push.
 
 ## Writing a post
 
@@ -79,14 +106,6 @@ The output is plain files in `public/`. On Cloudflare Pages:
 
 Add the subdomain under **Custom domains**. Keep `--clean-urls` once people subscribe: post addresses are the feed
 entry ids, so changing them makes old posts show up as new.
-
-## Tests and CI
-
-```sh
-python3 -m unittest discover -s tests -v
-```
-
-`.github/workflows/ci.yml` runs the tests and a full build on every push.
 
 ## Privacy
 
