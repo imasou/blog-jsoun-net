@@ -127,7 +127,7 @@ class Site(FeedMixin):
             body=body,
             pages=self._page_list(stem),
         )
-        return external_links(page)
+        return external_links(page, (cfg.url, *(url for _, url in cfg.other_sites)))
 
     def index_body(self, posts: list[Post]) -> tuple[str, list]:
         """The post list shown on the front page."""

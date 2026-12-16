@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from urllib.parse import urlsplit
 
 
 def flatten(tokens: list[dict], max_level: int = 2):
@@ -41,9 +42,10 @@ def collapsible(body: str) -> str:
     return "".join(out)
 
 
-def external_links(page: str) -> str:
-    """Open links to other sites and to PDFs in a new tab. mailto: and same-site pages
-    stay put."""
+def external_links(page: str, own_urls: tuple[str, ...] = ()) -> str:
+    """Open other people's sites and PDFs in a new tab. Your own sites (own_urls),
+    mailto: and same-site pages stay in this one."""
+    own = {urlsplit(url).hostname for url in own_urls}
 
     def repl(m: re.Match) -> str:
         """Add the new-tab attributes to one link."""
@@ -51,7 +53,10 @@ def external_links(page: str) -> str:
         if "target=" in before + after:
             return m.group(0)
         path = href.split("#")[0].split("?")[0].lower()
-        if re.match(r"https?://", href) or path.endswith(".pdf"):
+        elsewhere = bool(re.match(r"https?://", href)) and (
+            urlsplit(href).hostname not in own
+        )
+        if elsewhere or path.endswith(".pdf"):
             return (
                 f'<a {before}href="{href}"{after} target="_blank" '
                 f'rel="noopener noreferrer">'
