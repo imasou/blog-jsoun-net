@@ -5,7 +5,6 @@ from __future__ import annotations
 
 from .paths import ROOT
 
-
 # It also tells the browser which colour scheme to use for its own default background.
 THEME_SNIPPET = (
     'document.documentElement.classList.add("js");'

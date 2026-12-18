@@ -10,7 +10,6 @@ import re
 from dataclasses import dataclass
 from urllib.parse import urljoin
 
-
 EXTENSIONS = ["tables", "fenced_code", "toc", "sane_lists"]
 
 

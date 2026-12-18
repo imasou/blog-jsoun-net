@@ -19,7 +19,6 @@ from .settings import Config
 from .template import TEMPLATE
 from .template import THEME_SNIPPET
 
-
 EXTENSIONS = ["tables", "fenced_code", "toc", "sane_lists"]
 
 

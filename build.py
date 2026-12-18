@@ -11,6 +11,7 @@ A post is content/posts/YYYY-MM-DD-slug.md: a '# title' line, an optional '> sum
 then the text.
 Files starting with _ are drafts and are not built. Settings live in site.toml.
 """
+
 from __future__ import annotations
 
 import argparse
