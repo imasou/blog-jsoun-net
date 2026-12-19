@@ -573,6 +573,25 @@ details:not([open]) > summary > :is(h1, h2, h3) {
   }
 }
 
+/* footer: the source link, bottom left, below the fold */
+.foot {
+  padding: 0 1.5rem 2rem;
+}
+.source {
+  display: inline-block;
+  color: var(--muted);
+  line-height: 0;
+}
+.source:hover,
+.source:focus-visible {
+  color: var(--fg);
+}
+.source svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: currentColor;
+}
+
 /* page transitions: the new page fades in (pure CSS); lists.js fades the old one out before leaving */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes page-in {
