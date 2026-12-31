@@ -1,11 +1,26 @@
+// @ts-check
 // Optional extras. The site works without this file (the toggle and highlights need it).
 (() => {
+  /**
+   * The state of one floating list while it springs back to rest.
+   * @typedef {{ side: HTMLElement, track: HTMLElement, timer: number, frame: number,
+   *   lastSet: number, goal: number, lastWheel: number }} Spring
+   */
   const root = document.documentElement;
   const narrow = matchMedia("(max-width: 64rem)");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
-  const links = [...document.querySelectorAll(".sections a")];
-  const sides = [...document.querySelectorAll(".side")];
+  const links = /** @type {HTMLAnchorElement[]} */ ([
+    ...document.querySelectorAll(".sections a"),
+  ]);
+  const sides = /** @type {HTMLElement[]} */ ([
+    ...document.querySelectorAll(".side"),
+  ]);
 
+  /**
+   * @param {EventTarget} element
+   * @param {string[]} events
+   * @param {EventListener} handler
+   */
   function onAll(element, events, handler) {
     events.forEach((name) =>
       element.addEventListener(name, handler, { passive: true }),
@@ -13,9 +28,16 @@
   }
 
   // 1. light/dark toggle (the choice is kept in this browser only)
+  /**
+   * @param {Element} button
+   * @param {string} theme
+   * @param {boolean} save
+   */
   function setTheme(button, theme, save) {
     root.dataset.theme = theme;
-    const hint = document.querySelector('meta[name="color-scheme"]');
+    const hint = /** @type {HTMLMetaElement | null} */ (
+      document.querySelector('meta[name="color-scheme"]')
+    );
     if (hint) hint.content = theme;
     button.setAttribute("aria-pressed", String(theme === "dark"));
     if (!save) return;
@@ -37,6 +59,10 @@
   }
 
   // 2. floating lists: scroll gently, then spring back to rest after you stop
+  /**
+   * @param {HTMLElement} side
+   * @param {HTMLElement} track
+   */
   function restPosition(side, track) {
     const height = side.clientHeight;
     const pad = parseFloat(getComputedStyle(track).paddingTop) || 0;
@@ -45,29 +71,50 @@
     return Math.max(0, Math.min(side.scrollHeight - height, pad - top));
   }
 
+  /**
+   * @param {HTMLElement} side
+   * @param {HTMLElement} track
+   * @returns {Spring}
+   */
   function makeSpring(side, track) {
-    const list = { side, track, timer: 0, frame: 0, lastSet: -99, goal: 0 };
-    list.lastWheel = 0;
-    return list;
+    return {
+      side,
+      track,
+      timer: 0,
+      frame: 0,
+      lastSet: -99,
+      goal: 0,
+      lastWheel: 0,
+    };
   }
 
+  /**
+   * @param {Spring} list
+   * @param {number} value
+   */
   function setTop(list, value) {
     list.lastSet = value;
     list.side.scrollTop = value;
   }
 
+  /**
+   * @param {Spring} list
+   */
   function cancelSpring(list) {
     cancelAnimationFrame(list.frame);
     list.frame = 0;
   }
 
+  /**
+   * @param {Spring} list
+   */
   function springBack(list) {
     if (narrow.matches || calm.matches) return;
     const target = restPosition(list.side, list.track);
     let position = list.side.scrollTop;
     let speed = 0;
     let last = performance.now();
-    const step = (time) => {
+    const step = (/** @type {number} */ time) => {
       const dt = Math.min(0.032, (time - last) / 1000);
       last = time;
       speed += (-90 * (position - target) - 11 * speed) * dt; // damped spring
@@ -84,18 +131,25 @@
     list.frame = requestAnimationFrame(step);
   }
 
+  /**
+   * @param {Spring} list
+   */
   function arm(list) {
     clearTimeout(list.timer);
     list.timer = setTimeout(() => springBack(list), 650);
   }
 
   // wheel events the list can't use any more go to the page, so nothing sticks
+  /**
+   * @param {Spring} list
+   * @param {WheelEvent} event
+   */
   function onWheel(list, event) {
     if (narrow.matches || event.ctrlKey || !event.deltaY) return;
     event.preventDefault();
     cancelSpring(list);
     const units = [1, 16, innerHeight];
-    const dy = event.deltaY * units[event.deltaMode];
+    const dy = event.deltaY * (units[event.deltaMode] ?? 1);
     const side = list.side;
     const max = side.scrollHeight - side.clientHeight;
     const now = performance.now();
@@ -111,8 +165,13 @@
     arm(list);
   }
 
+  /**
+   * @param {HTMLElement} side
+   */
   function floatingList(side) {
-    const track = side.querySelector(".track");
+    const track = /** @type {HTMLElement | null} */ (
+      side.querySelector(".track")
+    );
     if (!track) return;
     const list = makeSpring(side, track);
     side.addEventListener("wheel", (event) => onWheel(list, event), {
@@ -140,8 +199,12 @@
   let touched = -Infinity;
 
   // on narrow screens the lists are sideways rows: slide this link into view
+  /**
+   * @param {HTMLElement} link
+   * @param {boolean} [smooth]
+   */
   function reveal(link, smooth = true) {
-    const row = link && link.closest(".side");
+    const row = /** @type {HTMLElement | null} */ (link?.closest(".side"));
     if (!row || !narrow.matches || performance.now() - touched < 1500) return;
     const left = link.offsetLeft - (row.clientWidth - link.offsetWidth) / 2;
     const behavior = smooth && !calm.matches ? "smooth" : "instant";
@@ -149,13 +212,18 @@
   }
 
   function readingLine() {
-    const bar = document.querySelector(".bar");
+    const bar = /** @type {HTMLElement | null} */ (
+      document.querySelector(".bar")
+    );
     let top = bar ? bar.offsetHeight : 0;
     // narrow screens: the lists are pinned under the bar, read below them
     if (narrow.matches) sides.forEach((side) => (top += side.offsetHeight));
     return top + (innerHeight - top) * 0.3;
   }
 
+  /**
+   * @param {(Element | null)[]} targets
+   */
   function currentSection(targets) {
     const height = root.scrollHeight;
     const atEnd =
@@ -169,6 +237,9 @@
     return current;
   }
 
+  /**
+   * @param {number} current
+   */
   function highlight(current) {
     links.forEach((link, i) => {
       if (i === current) link.setAttribute("aria-current", "location");
@@ -211,7 +282,9 @@
       }),
     );
     addEventListener("load", () => {
-      const here = document.querySelector(".pages a[aria-current]");
+      const here = /** @type {HTMLElement | null} */ (
+        document.querySelector(".pages a[aria-current]")
+      );
       if (here) reveal(here, false); // the page you are on, in the page row
     });
   }
@@ -221,7 +294,8 @@
     let lastY = scrollY;
     let run = 0;
     let hold = 0;
-    const away = (on) => root.classList.toggle("rows-away", on);
+    const away = (/** @type {boolean} */ on) =>
+      root.classList.toggle("rows-away", on);
     const keep = () => {
       hold = performance.now() + 1500; // e.g. after tapping a link
       run = 0;
@@ -252,10 +326,13 @@
   }
 
   // 4. jumping to a collapsed section from the left list opens it
+  /**
+   * @param {string} id
+   */
   function openFor(id) {
-    let element = id && document.getElementById(decodeURIComponent(id));
+    let element = id ? document.getElementById(decodeURIComponent(id)) : null;
     for (; element; element = element.parentElement)
-      if (element.tagName === "DETAILS") element.open = true;
+      if (element instanceof HTMLDetailsElement) element.open = true;
   }
 
   function openSections() {
@@ -267,18 +344,24 @@
   }
 
   // 5. fade out before moving to another page of this site (fade-in is CSS)
-  const pageName = (path) =>
+  const pageName = (/** @type {string} */ path) =>
     path
       .replace(/index\.html?$/, "")
       .replace(/\.html?$/, "")
       .replace(/\/$/, "") || "/";
 
+  /**
+   * @param {MouseEvent} event
+   */
   function isPlainClick(event) {
     const modified =
       event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
     return !event.defaultPrevented && event.button === 0 && !modified;
   }
 
+  /**
+   * @param {HTMLAnchorElement} link
+   */
   function leadsToAnotherPage(link) {
     if (link.target && link.target !== "_self") return false;
     if (link.hasAttribute("download")) return false;
@@ -293,7 +376,9 @@
   function pageFade() {
     if (calm.matches) return;
     document.addEventListener("click", (event) => {
-      const link = event.target.closest && event.target.closest("a[href]");
+      const link = /** @type {HTMLAnchorElement | null} */ (
+        /** @type {Element | null} */ (event.target)?.closest("a[href]")
+      );
       if (!link || !isPlainClick(event) || !leadsToAnotherPage(link)) return;
       event.preventDefault();
       root.classList.add("leaving");

@@ -51,11 +51,14 @@ Before committing, install the tools once with `pip install -r requirements-dev.
 black .
 ruff check .
 npx --yes eslint@9.17.0 .
+npx --yes -p typescript@5.7.2 tsc -p .
 python3 -m unittest discover -s tests
 npx --yes prettier@3.3.3 --write "static/**/*.{js,css,html}"
 ```
 
-Python follows PEP 8 as formatted by `black`; JavaScript and CSS are formatted by Prettier. Keep functions under 60 lines and leave no linter warnings. CI runs the same checks on every push.
+Python follows PEP 8 as formatted by `black`; JavaScript and CSS are formatted by Prettier. Keep functions under 60 lines and leave no linter warnings. CI runs the same checks on pull requests and on pushes to `main`.
+
+`static/site.js` stays plain JavaScript with no build step. It starts with `// @ts-check` and uses JSDoc types, which `tsc -p .` checks (see `tsconfig.json`).
 
 ## Writing a post
 
@@ -113,6 +116,7 @@ The site makes no requests to third parties. The only thing stored in the visito
 
 ## Licences and credits
 
+- The code is under the [MIT License](LICENSE). The content (`content/`) is not: all rights are reserved.
 - Built from the [static website template](https://github.com/imasou/static-website-template). `build.py` is adapted from it.
 - Fonts in `static/fonts/` are [IM Fell English](https://fonts.google.com/specimen/IM+Fell+English)
   and [JetBrains Mono](https://www.jetbrains.com/lp/mono/), both under the SIL Open Font License 1.1.
