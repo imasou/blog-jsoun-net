@@ -1,5 +1,5 @@
 const browser = ["window", "document", "innerWidth", "innerHeight", "devicePixelRatio", "addEventListener", "localStorage",
-  "matchMedia", "setTimeout", "clearTimeout", "performance", "screen", "console", "location", "history", "requestAnimationFrame",
+  "matchMedia", "HTMLDetailsElement", "setTimeout", "clearTimeout", "performance", "screen", "console", "location", "history", "requestAnimationFrame",
   "cancelAnimationFrame", "IntersectionObserver", "ResizeObserver", "getComputedStyle", "scrollY", "scrollTo", "Option", "navigator",
   "URL", "CSS", "removeEventListener", "scrollBy"];
 export default [

@@ -2,7 +2,11 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -19,4 +23,5 @@ jobs:
       - run: npx --yes eslint@9.17.0 .
       - run: |
           npx --yes prettier@3.3.3 --check "static/**/*.{js,css,html}"
+      - run: npx --yes -p typescript@5.7.2 tsc -p .
       - run: python3 build.py --clean-urls
