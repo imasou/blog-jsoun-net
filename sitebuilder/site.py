@@ -13,13 +13,12 @@ from .markup import collapsible
 from .markup import external_links
 from .markup import flatten
 from .paths import ROOT
+from .posts import EXTENSIONS
 from .posts import Post
 from .posts import load_post
 from .settings import Config
 from .template import TEMPLATE
 from .template import THEME_SNIPPET
-
-EXTENSIONS = ["tables", "fenced_code", "toc", "sane_lists"]
 
 
 class Site(FeedMixin):

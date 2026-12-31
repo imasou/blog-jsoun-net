@@ -592,7 +592,7 @@ details:not([open]) > summary > :is(h1, h2, h3) {
   fill: currentColor;
 }
 
-/* page transitions: the new page fades in (pure CSS); lists.js fades the old one out before leaving */
+/* page transitions: the new page fades in (pure CSS); site.js fades the old one out before leaving */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes page-in {
     from {
