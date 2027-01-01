@@ -38,6 +38,8 @@
   --sheet: #181817;
   --dim: 0.56; /* opacity of the dimmed side-list links: --fg over --bg looks like --muted */
   --bar-h: 5rem;
+  --col-gap: clamp(1rem, 4vw, 4rem);
+  --sheet-w: calc(72ch + 6rem);
   --list-h: min(20rem, calc(100vh - var(--bar-h) - 6rem));
   --mono: "JetBrains Mono", ui-monospace, Consolas, "Cascadia Mono", monospace;
   --display: "IM Fell English", "Garamond", "Palatino Linotype", Palatino,
@@ -144,9 +146,9 @@ body {
 /* three columns: sections | text | pages */
 .layout {
   display: grid;
-  grid-template-columns: 11rem minmax(0, calc(72ch + 6rem)) 11rem;
+  grid-template-columns: 11rem minmax(0, var(--sheet-w)) 11rem;
   justify-content: center;
-  column-gap: clamp(1rem, 4vw, 4rem);
+  column-gap: var(--col-gap);
   padding-top: var(--bar-h);
   min-height: 100vh;
 }
@@ -612,6 +614,14 @@ details:not([open]) > summary > :is(h1, h2, h3) {
   width: 1.4rem;
   height: 1.4rem;
   fill: currentColor;
+}
+
+/* wide screens: the top bar and footer share the sheet's edges */
+@media (min-width: 64.0625rem) {
+  .bar,
+  .foot {
+    padding-inline: max(11rem + var(--col-gap), (100% - var(--sheet-w)) / 2);
+  }
 }
 
 /* page transitions: the new page fades in (pure CSS); site.js fades the old one out before leaving */
