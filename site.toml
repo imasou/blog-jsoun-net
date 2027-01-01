@@ -18,7 +18,7 @@ url = "https://ima.jsoun.net/"
 
 [[other_sites]]
 label = "palace"
-url = "https://museum.jsoun.net/"
+url = "https://museum.jsoun.net/?from=blog"
 
 # Pages besides posts: each needs content/<file>.md. The first entry is the post list.
 [[pages]]

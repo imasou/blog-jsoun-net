@@ -28,6 +28,19 @@
   }
 
   // 1. light/dark toggle (the choice is kept in this browser only)
+  // the palace is another site, so its link says which theme to open in
+  /** @param {string} theme */
+  function tellPalace(theme) {
+    const links = /** @type {NodeListOf<HTMLAnchorElement>} */ (
+      document.querySelectorAll('a[href^="https://museum.jsoun.net/"]')
+    );
+    links.forEach((link) => {
+      const url = new URL(link.href);
+      url.searchParams.set("theme", theme);
+      link.href = url.href;
+    });
+  }
+
   /**
    * @param {Element} button
    * @param {string} theme
@@ -40,6 +53,7 @@
     );
     if (hint) hint.content = theme;
     button.setAttribute("aria-pressed", String(theme === "dark"));
+    tellPalace(theme);
     if (!save) return;
     try {
       localStorage.setItem("theme", theme);
