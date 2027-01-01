@@ -35,6 +35,8 @@
   --muted: #8c8b87;
   --rule: #323231;
   --code-bg: #1c1c1b;
+  --sheet: #181817;
+  --shadow: rgba(0, 0, 0, 0.55);
   --dim: 0.56; /* opacity of the dimmed side-list links: --fg over --bg looks like --muted */
   --bar-h: 5rem;
   --list-h: min(20rem, calc(100vh - var(--bar-h) - 6rem));
@@ -50,6 +52,8 @@ html[data-theme="light"] {
   --muted: #6d6c67;
   --rule: #d9d6ce;
   --code-bg: #eae7df;
+  --sheet: #faf9f6;
+  --shadow: rgba(40, 35, 20, 0.12);
   --dim: 0.63;
 }
 * {
@@ -142,14 +146,19 @@ body {
 /* three columns: sections | text | pages */
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 4fr) minmax(0, 1fr);
+  grid-template-columns: minmax(13rem, 1fr) minmax(0, 72ch) minmax(13rem, 1fr);
   padding-top: var(--bar-h);
   min-height: 100vh;
 }
 main {
   grid-column: 2;
   grid-row: 1;
-  padding: 5rem 0 14rem;
+  margin: 3.5rem 0 10rem;
+  padding: 3rem 3.5rem 4rem;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  box-shadow: 0 1.5rem 4rem var(--shadow);
 }
 
 /* markdown body */
@@ -526,7 +535,11 @@ details:not([open]) > summary > :is(h1, h2, h3) {
   main {
     order: 3;
     min-width: 0;
+    margin: 0;
     padding: 2.5rem 1.5rem 10rem;
+    background: none;
+    border: 0;
+    box-shadow: none;
     overflow-wrap: break-word;
   }
   table {
