@@ -35,8 +35,11 @@
   --muted: #8c8b87;
   --rule: #323231;
   --code-bg: #1c1c1b;
+  --sheet: #181817;
   --dim: 0.56; /* opacity of the dimmed side-list links: --fg over --bg looks like --muted */
   --bar-h: 5rem;
+  --col-gap: clamp(1rem, 8vw - 4rem, 4rem);
+  --sheet-w: calc(80ch + 6rem);
   --list-h: min(20rem, calc(100vh - var(--bar-h) - 6rem));
   --mono: "JetBrains Mono", ui-monospace, Consolas, "Cascadia Mono", monospace;
   --display: "IM Fell English", "Garamond", "Palatino Linotype", Palatino,
@@ -50,6 +53,7 @@ html[data-theme="light"] {
   --muted: #6d6c67;
   --rule: #d9d6ce;
   --code-bg: #eae7df;
+  --sheet: #faf9f6;
   --dim: 0.63;
 }
 * {
@@ -142,14 +146,20 @@ body {
 /* three columns: sections | text | pages */
 .layout {
   display: grid;
-  grid-template-columns: 1fr minmax(0, 62ch) 1fr;
+  grid-template-columns: 11rem minmax(0, var(--sheet-w)) 11rem;
+  justify-content: center;
+  column-gap: var(--col-gap);
   padding-top: var(--bar-h);
   min-height: 100vh;
 }
 main {
   grid-column: 2;
   grid-row: 1;
-  padding: 5rem 0 14rem;
+  margin: 3.5rem 0 10rem;
+  padding: 3rem 3rem 4rem;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
 }
 
 /* markdown body */
@@ -368,9 +378,10 @@ details:not([open]) > summary > :is(h1, h2, h3) {
   position: sticky;
   top: calc(var(--bar-h) + (100vh - var(--bar-h) - var(--list-h)) / 2);
   align-self: start;
-  justify-self: center;
   grid-row: 1;
-  width: min(11rem, 100%);
+  font-size: 1rem;
+  width: max-content;
+  max-width: min(11rem, 100%);
   height: var(--list-h);
   display: flex;
   flex-direction: column;
@@ -421,10 +432,12 @@ details:not([open]) > summary > :is(h1, h2, h3) {
 }
 .sections {
   grid-column: 1;
+  justify-self: end;
   text-align: right;
 }
 .pages {
   grid-column: 3;
+  justify-self: start;
   text-align: left;
 }
 
@@ -475,6 +488,7 @@ details:not([open]) > summary > :is(h1, h2, h3) {
     align-self: stretch;
     justify-self: auto;
     width: auto;
+    max-width: none;
     height: var(--row-h);
     display: block;
     text-align: left;
@@ -524,7 +538,10 @@ details:not([open]) > summary > :is(h1, h2, h3) {
   main {
     order: 3;
     min-width: 0;
+    margin: 0;
     padding: 2.5rem 1.5rem 10rem;
+    background: none;
+    border: 0;
     overflow-wrap: break-word;
   }
   table {
