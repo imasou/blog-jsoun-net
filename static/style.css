@@ -37,7 +37,6 @@
   --code-bg: #1c1c1b;
   --dim: 0.56; /* opacity of the dimmed side-list links: --fg over --bg looks like --muted */
   --bar-h: 5rem;
-  --side-gap: 2rem;
   --list-h: min(20rem, calc(100vh - var(--bar-h) - 6rem));
   --mono: "JetBrains Mono", ui-monospace, Consolas, "Cascadia Mono", monospace;
   --display: "IM Fell English", "Garamond", "Palatino Linotype", Palatino,
@@ -143,7 +142,7 @@ body {
 /* three columns: sections | text | pages */
 .layout {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 4fr) minmax(0, 1fr);
   padding-top: var(--bar-h);
   min-height: 100vh;
 }
@@ -151,9 +150,6 @@ main {
   grid-column: 2;
   grid-row: 1;
   padding: 5rem 0 14rem;
-}
-main:last-child {
-  margin-right: var(--side-gap);
 }
 
 /* markdown body */
@@ -372,10 +368,10 @@ details:not([open]) > summary > :is(h1, h2, h3) {
   position: sticky;
   top: calc(var(--bar-h) + (100vh - var(--bar-h) - var(--list-h)) / 2);
   align-self: start;
-  margin: 0 var(--side-gap);
+  justify-self: center;
   grid-row: 1;
   width: max-content;
-  max-width: 11rem;
+  max-width: min(11rem, 100%);
   height: var(--list-h);
   display: flex;
   flex-direction: column;
@@ -478,7 +474,7 @@ details:not([open]) > summary > :is(h1, h2, h3) {
     z-index: 2;
     flex: none;
     align-self: stretch;
-    margin: 0;
+    justify-self: auto;
     width: auto;
     max-width: none;
     height: var(--row-h);
@@ -529,7 +525,6 @@ details:not([open]) > summary > :is(h1, h2, h3) {
   }
   main {
     order: 3;
-    margin: 0;
     min-width: 0;
     padding: 2.5rem 1.5rem 10rem;
     overflow-wrap: break-word;
