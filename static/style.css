@@ -573,9 +573,16 @@ details:not([open]) > summary > :is(h1, h2, h3) {
   }
 }
 
-/* footer: the source link, bottom left, below the fold */
+/* footer: bottom left, below the fold */
 .foot {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   padding: 0 1.5rem 2rem;
+}
+.copyright {
+  font: italic 400 1.15rem/1 var(--meta);
+  color: var(--muted);
 }
 .source {
   display: inline-block;
