@@ -38,9 +38,8 @@
   --sheet: #181817;
   --dim: 0.56; /* opacity of the dimmed side-list links: --fg over --bg looks like --muted */
   --bar-h: 5rem;
-  --col-gap: clamp(1rem, 12vw - 7rem, 7rem);
+  --col-gap: clamp(1rem, 8vw - 4rem, 4rem);
   --sheet-w: calc(80ch + 6rem);
-  --list-inset: clamp(2rem, 5vw, 6rem);
   --list-h: min(20rem, calc(100vh - var(--bar-h) - 6rem));
   --mono: "JetBrains Mono", ui-monospace, Consolas, "Cascadia Mono", monospace;
   --display: "IM Fell English", "Garamond", "Palatino Linotype", Palatino,
@@ -147,16 +146,14 @@ body {
 /* three columns: sections | text | pages */
 .layout {
   display: grid;
-  grid-template-columns: 11rem minmax(0, 1fr) 11rem;
+  grid-template-columns: 11rem minmax(0, var(--sheet-w)) 11rem;
+  justify-content: center;
   column-gap: var(--col-gap);
-  padding-inline: calc(var(--list-inset) - 0.8rem);
   padding-top: var(--bar-h);
   min-height: 100vh;
 }
 main {
   grid-column: 2;
-  justify-self: center;
-  width: min(var(--sheet-w), 100%);
   grid-row: 1;
   margin: 3.5rem 0 10rem;
   padding: 3rem 3rem 4rem;
@@ -414,10 +411,10 @@ details:not([open]) > summary > :is(h1, h2, h3) {
   transition: opacity 0.2s; /* opacity is composited; animating color or box-shadow is not */
 }
 .sections a {
-  box-shadow: inset 2px 0 0 transparent;
+  box-shadow: inset -2px 0 0 transparent;
 }
 .pages a {
-  box-shadow: inset -2px 0 0 transparent;
+  box-shadow: inset 2px 0 0 transparent;
 }
 .side a:hover,
 .side a:focus-visible,
@@ -425,23 +422,23 @@ details:not([open]) > summary > :is(h1, h2, h3) {
   opacity: 1;
 }
 .sections a[aria-current] {
-  box-shadow: inset 2px 0 0 var(--fg);
+  box-shadow: inset -2px 0 0 var(--fg);
 }
 .pages a[aria-current] {
-  box-shadow: inset -2px 0 0 var(--fg);
+  box-shadow: inset 2px 0 0 var(--fg);
 }
 .side a.ext::after {
   content: " ↗";
 }
 .sections {
   grid-column: 1;
-  justify-self: start;
-  text-align: left;
+  justify-self: end;
+  text-align: right;
 }
 .pages {
   grid-column: 3;
-  justify-self: end;
-  text-align: right;
+  justify-self: start;
+  text-align: left;
 }
 
 /* narrow screens: the two lists become slim rows pinned under the top bar, swipe sideways to scroll */
@@ -540,7 +537,6 @@ details:not([open]) > summary > :is(h1, h2, h3) {
   }
   main {
     order: 3;
-    width: auto;
     min-width: 0;
     margin: 0;
     padding: 2.5rem 1.5rem 10rem;
