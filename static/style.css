@@ -38,8 +38,8 @@
   --sheet: #181817;
   --dim: 0.56; /* opacity of the dimmed side-list links: --fg over --bg looks like --muted */
   --bar-h: 5rem;
-  --col-gap: clamp(1rem, 4vw, 4rem);
-  --sheet-w: calc(72ch + 6rem);
+  --col-gap: clamp(1rem, 12vw - 7rem, 7rem);
+  --sheet-w: calc(80ch + 6rem);
   --list-h: min(20rem, calc(100vh - var(--bar-h) - 6rem));
   --mono: "JetBrains Mono", ui-monospace, Consolas, "Cascadia Mono", monospace;
   --display: "IM Fell English", "Garamond", "Palatino Linotype", Palatino,
@@ -616,11 +616,11 @@ details:not([open]) > summary > :is(h1, h2, h3) {
   fill: currentColor;
 }
 
-/* wide screens: the top bar and footer share the sheet's edges */
+/* wide screens: the top bar and footer move in by half the margin beside the sheet */
 @media (min-width: 64.0625rem) {
   .bar,
   .foot {
-    padding-inline: max(11rem + var(--col-gap), (100% - var(--sheet-w)) / 2);
+    padding-inline: max(2rem, (100% - var(--sheet-w)) / 4);
   }
 }
 
