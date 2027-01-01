@@ -117,6 +117,8 @@ class Site(FeedMixin):
             address=html.escape(cfg.address),
             status=html.escape(cfg.status),
             updated=datetime.date.today().strftime("%B %Y").lower(),
+            year=datetime.date.today().year,
+            owner=html.escape(cfg.name),
             feed_button=(
                 '<a href="atom.xml" title="Atom feed">atom</a>\n'
                 '    <a href="rss.xml" title="RSS feed">rss</a>'

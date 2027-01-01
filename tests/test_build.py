@@ -2,6 +2,7 @@
 
 import base64
 import contextlib
+import datetime
 import hashlib
 import io
 import pathlib
@@ -53,6 +54,7 @@ class BlogTest(unittest.TestCase):
         self.assertLess(index.index("new.html"), index.index("old.html"))
         self.assertTrue((out / "new.html").exists())
         self.assertNotIn("secret", index)
+        self.assertIn(f"© {datetime.date.today().year} T &amp; co</span>", index)
 
     def test_feeds_parse_and_use_absolute_links(self):
         out = self.build(clean_urls=True)
