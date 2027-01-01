@@ -146,7 +146,7 @@ body {
 /* three columns: sections | text | pages */
 .layout {
   display: grid;
-  grid-template-columns: minmax(13rem, 1fr) minmax(0, 72ch) minmax(13rem, 1fr);
+  grid-template-columns: minmax(13rem, 1fr) minmax(0, 86ch) minmax(13rem, 1fr);
   padding-top: var(--bar-h);
   min-height: 100vh;
 }
