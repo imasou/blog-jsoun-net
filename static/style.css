@@ -142,7 +142,7 @@ body {
 /* three columns: sections | text | pages */
 .layout {
   display: grid;
-  grid-template-columns: 1fr minmax(0, 62ch) 1fr;
+  grid-template-columns: minmax(13rem, 1fr) minmax(0, 80ch) minmax(13rem, 1fr);
   padding-top: var(--bar-h);
   min-height: 100vh;
 }
@@ -370,7 +370,8 @@ details:not([open]) > summary > :is(h1, h2, h3) {
   align-self: start;
   justify-self: center;
   grid-row: 1;
-  width: min(11rem, 100%);
+  width: max-content;
+  max-width: min(11rem, 100% - 2rem);
   height: var(--list-h);
   display: flex;
   flex-direction: column;
@@ -475,6 +476,7 @@ details:not([open]) > summary > :is(h1, h2, h3) {
     align-self: stretch;
     justify-self: auto;
     width: auto;
+    max-width: none;
     height: var(--row-h);
     display: block;
     text-align: left;
