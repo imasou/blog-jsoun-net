@@ -616,14 +616,6 @@ details:not([open]) > summary > :is(h1, h2, h3) {
   fill: currentColor;
 }
 
-/* wide screens: the top bar and footer move in by half the margin beside the sheet */
-@media (min-width: 64.0625rem) {
-  .bar,
-  .foot {
-    padding-inline: max(2rem, (100% - var(--sheet-w)) / 4);
-  }
-}
-
 /* page transitions: the new page fades in (pure CSS); site.js fades the old one out before leaving */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes page-in {
